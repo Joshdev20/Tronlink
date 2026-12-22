@@ -4,15 +4,6 @@
 (function () {
   "use strict";
 
-  /* ---------- Placeholder links ----------
-     Knowledge-base destinations are design placeholders for now, so they must
-     not navigate or add a hash to the URL. */
-  document.querySelectorAll("a[data-placeholder]").forEach(function (link) {
-    link.addEventListener("click", function (event) {
-      event.preventDefault();
-    });
-  });
-
   /* ---------- Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach(function (node) {
     node.textContent = String(new Date().getFullYear());
@@ -100,7 +91,8 @@
   if (toastClose) toastClose.addEventListener("click", hideToast);
 
   document.querySelectorAll("[data-chat-open]").forEach(function (button) {
-    button.addEventListener("click", function () {
+    button.addEventListener("click", function (event) {
+      event.preventDefault();
       var chat = window.TronLinkLiveChat;
       if (!chat || !chat.isConfigured()) {
         showToast();
@@ -118,7 +110,7 @@
   /* ---------- Scroll reveals ---------- */
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var targets = document.querySelectorAll(
-    ".section__head, .market-card, .network-card, .topic-card, .security-card, .answer-link, .chat-card, .hero__panel"
+    ".section__head, .market-card, .network-card, .topic-card, .security-card, .answer, .chat-card, .hero__panel"
   );
 
   if (!reduceMotion && "IntersectionObserver" in window) {

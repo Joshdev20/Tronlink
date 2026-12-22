@@ -28,9 +28,10 @@ python3 -m http.server 12000
   padding; the shorthand silently zeroed it on mobile once.
 - Anything that opens chat is a button with `data-chat-open`. Do not add a
   floating chat launcher: Smartsupp injects its own bubble.
-- Knowledge-base destinations are design placeholders: `href="#"` plus
-  `data-placeholder`, and `main.js` prevents the default so nothing navigates.
-  Never point them at the TronLink help center; this build is design only.
+- Contact is chat-only. No email addresses, no mailto links, no support-site
+  links — every contact affordance is a `data-chat-open` trigger.
+- Knowledge-base links resolve in-page to `#answers`; the article content lives
+  in the topic cards and in the `<details class="answer">` accordions.
 - No form fields by design — the live chat provider owns the conversation.
 - Market rows are `<tr data-asset="…" data-networks="tron ethereum bnb">`; the
   filter chips in `.filter-row` match on those tokens.

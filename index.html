@@ -24,12 +24,6 @@
   "url": "https://www.tronlink.org",
   "logo": "https://www.tronlink.org/home/images/logo1.png",
   "sameAs": ["https://github.com/TronLink", "https://twitter.com/TronLinkWallet", "https://t.me/TronLink"],
-  "contactPoint": [{
-    "@type": "ContactPoint",
-    "contactType": "customer support",
-    "email": "tronlink@tronlink.org",
-    "availableLanguage": ["English", "Chinese"]
-  }]
 }
 </script>
 </head>
@@ -47,7 +41,6 @@
   <symbol id="i-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.4" r="2.2"/><circle cx="5.4" cy="18" r="2.2"/><circle cx="18.6" cy="18" r="2.2"/><path d="M10.6 7.2 6.8 15.9M13.4 7.2l3.8 8.7M7.6 18h8.8"/></symbol>
   <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.2" cy="15.8" r="3.6"/><path d="m10.8 13.2 8.6-8.6M16.3 7.7l2.4 2.4M13.9 10.1l2 2"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.3 20.8 20H3.2L12 4.3Z"/><path d="M12 10.1v4.3M12 17.3h.01"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="5.6" width="17.6" height="12.8" rx="2.4"/><path d="m4.2 8.2 7 4.9c.5.35 1.1.35 1.6 0l7-4.9"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2v9.9"/><path d="m8.5 10.6 3.5 3.5 3.5-3.5"/><path d="M4.6 16.6v1A2.4 2.4 0 0 0 7 20h10a2.4 2.4 0 0 0 2.4-2.4v-1"/></symbol>
   <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 16.8 16.8 7.2"/><path d="M8.6 7.2h8.2v8.2"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.4 4.6 4.6L19 7.4"/></symbol>
@@ -101,7 +94,7 @@
     </p>
     <div class="topbar__meta">
       <span class="status"><span class="status__dot"></span>All systems operational</span>
-      <a class="topbar__link" href="#" data-placeholder>Help center</a>
+      <a class="topbar__link" href="#live-chat" data-chat-open><svg class="icon icon--xs" aria-hidden="true"><use href="#i-chat"/></svg>Live chat</a>
     </div>
   </div>
 </div>
@@ -120,7 +113,7 @@
       <a class="nav__link" href="#topics">Topics</a>
       <a class="nav__link" href="#live-chat">Live chat</a>
       <a class="nav__link" href="#security">Security</a>
-      <a class="nav__link nav__link--optional" href="#" data-placeholder>Knowledge base</a>
+      <a class="nav__link nav__link--optional" href="#answers">Knowledge base</a>
     </nav>
 
     <div class="site-header__actions">
@@ -148,7 +141,7 @@
             <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
             Start live chat
           </button>
-          <a class="btn btn--ghost btn--lg" href="#" data-placeholder>
+          <a class="btn btn--ghost btn--lg" href="#answers">
             Browse knowledge base
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
           </a>
@@ -182,7 +175,7 @@
                 <span class="channel__name">Knowledge base</span>
                 <span class="channel__meta">Guides for wallet, staking and DApps</span>
               </span>
-              <a class="channel__cta" href="#" data-placeholder aria-label="Open knowledge base">
+              <a class="channel__cta" href="#answers" aria-label="Open knowledge base">
                 <svg class="icon icon--xs" aria-hidden="true"><use href="#i-chevron-right"/></svg>
               </a>
             </li>
@@ -351,62 +344,82 @@
         <div>
           <p class="eyebrow">Knowledge base</p>
           <h2 class="section__title">Browse by topic</h2>
-          <p class="section__lead">Six areas cover nearly every question we receive. Pick a topic to see the articles inside it.</p>
+          <p class="section__lead">Six areas cover nearly every question we receive. Each card lists the guides inside it.</p>
         </div>
       </div>
 
       <div class="topic-grid">
-        <a class="topic-card" href="#" data-placeholder>
+        <article class="topic-card">
           <span class="topic-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></span>
           <h3 class="topic-card__title">Getting started</h3>
           <p class="topic-card__text">Create or import a wallet, back up your recovery phrase and connect the browser extension.</p>
-          <span class="topic-card__link">View articles<svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
-        </a>
-        <a class="topic-card" href="#" data-placeholder>
+          <ul class="topic-card__list">
+            <li>Create a wallet in the browser extension</li>
+            <li>Import a wallet from a recovery phrase</li>
+            <li>Send your first TRX transfer</li>
+          </ul>
+        </article>
+        <article class="topic-card">
           <span class="topic-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg></span>
           <h3 class="topic-card__title">Account and access</h3>
           <p class="topic-card__text">Passwords, auto-lock, multiple accounts and pairing a Ledger device over Bluetooth.</p>
-          <span class="topic-card__link">View articles<svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
-        </a>
-        <a class="topic-card" href="#" data-placeholder>
+          <ul class="topic-card__list">
+            <li>Change your password and auto-lock timer</li>
+            <li>Manage and rename multiple accounts</li>
+            <li>Pair a Ledger device over Bluetooth</li>
+          </ul>
+        </article>
+        <article class="topic-card">
           <span class="topic-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg></span>
           <h3 class="topic-card__title">Transactions and fees</h3>
           <p class="topic-card__text">Energy and bandwidth, failed transactions, and how staking TRX changes what you pay.</p>
-          <span class="topic-card__link">View articles<svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
-        </a>
-        <a class="topic-card" href="#" data-placeholder>
+          <ul class="topic-card__list">
+            <li>Energy and bandwidth in plain language</li>
+            <li>Why a transaction failed and what it cost</li>
+            <li>Stake TRX to lower your fees</li>
+          </ul>
+        </article>
+        <article class="topic-card">
           <span class="topic-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
           <h3 class="topic-card__title">DApps and swaps</h3>
           <p class="topic-card__text">Open DApps in the wallet browser, connect with WalletConnect and review token approvals.</p>
-          <span class="topic-card__link">View articles<svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
-        </a>
-        <a class="topic-card" href="#" data-placeholder>
+          <ul class="topic-card__list">
+            <li>Open a DApp in the wallet browser</li>
+            <li>Connect to a DApp with WalletConnect</li>
+            <li>Review and revoke token approvals</li>
+          </ul>
+        </article>
+        <article class="topic-card">
           <span class="topic-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
           <h3 class="topic-card__title">Security and scams</h3>
           <p class="topic-card__text">Phishing sites, fake support accounts, address poisoning and what to do after a compromise.</p>
-          <span class="topic-card__link">View articles<svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
-        </a>
-        <a class="topic-card" href="#" data-placeholder>
+          <ul class="topic-card__list">
+            <li>Spot a phishing site before you sign</li>
+            <li>What to do if your phrase is exposed</li>
+            <li>Address poisoning and fake airdrops</li>
+          </ul>
+        </article>
+        <article class="topic-card">
           <span class="topic-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-network"/></svg></span>
           <h3 class="topic-card__title">Networks and nodes</h3>
           <p class="topic-card__text">Add a custom TRON node, switch between chains and resolve RPC connection errors.</p>
-          <span class="topic-card__link">View articles<svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
-        </a>
+          <ul class="topic-card__list">
+            <li>Add a custom TRON node</li>
+            <li>Switch between TRON and EVM networks</li>
+            <li>Fix RPC and connection errors</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="answers">
     <div class="container">
       <div class="answers">
         <div class="answers__intro">
           <p class="eyebrow">Popular answers</p>
           <h2 class="section__title">The questions we hear most</h2>
           <p class="section__lead">Short, practical guides written by the team that builds the wallet. Updated as the networks change.</p>
-          <a class="btn btn--secondary" href="#" data-placeholder>
-            <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
-            Open full knowledge base
-          </a>
           <p class="answers__hint">
             Can't find your answer?
             <button class="link-button" type="button" data-chat-open>
@@ -416,14 +429,86 @@
           </p>
         </div>
         <ul class="answers__list">
-          <li><a class="answer-link" href="#" data-placeholder><span class="answer-link__tag">Wallet</span><span class="answer-link__text">How to back up and restore your recovery phrase</span><svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
-          <li><a class="answer-link" href="#" data-placeholder><span class="answer-link__tag">Fees</span><span class="answer-link__text">Why a TRX transaction fails with OUT_OF_ENERGY</span><svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
-          <li><a class="answer-link" href="#" data-placeholder><span class="answer-link__tag">Staking</span><span class="answer-link__text">How to stake TRX for energy and bandwidth</span><svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
-          <li><a class="answer-link" href="#" data-placeholder><span class="answer-link__tag">DApps</span><span class="answer-link__text">Connecting TronLink to a DApp with WalletConnect</span><svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
-          <li><a class="answer-link" href="#" data-placeholder><span class="answer-link__tag">Network</span><span class="answer-link__text">Adding a custom TRON node to the wallet</span><svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
-          <li><a class="answer-link" href="#" data-placeholder><span class="answer-link__tag">Security</span><span class="answer-link__text">Reviewing and revoking token approvals</span><svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
-          <li><a class="answer-link" href="#" data-placeholder><span class="answer-link__tag">Recovery</span><span class="answer-link__text">Funds sent to the wrong network: your options</span><svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
-          <li><a class="answer-link" href="#" data-placeholder><span class="answer-link__tag">Hardware</span><span class="answer-link__text">Pairing a Ledger device with TronLink</span><svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+          <li>
+            <details class="answer">
+              <summary class="answer__head">
+                <span class="answer__tag">Wallet</span>
+                <span class="answer__title">How to back up and restore your recovery phrase</span>
+                <svg class="icon icon--xs answer__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+              </summary>
+              <div class="answer__body"><p>Open Settings › Wallet management › Back up and confirm your password. Write the twelve words on paper in the order shown and keep them offline — never as a photo, a note or a cloud file. To restore, choose Import wallet › Recovery phrase on the new device and enter the same words in the same order.</p></div>
+            </details>
+          </li>
+          <li>
+            <details class="answer">
+              <summary class="answer__head">
+                <span class="answer__tag">Fees</span>
+                <span class="answer__title">Why a TRX transaction fails with OUT_OF_ENERGY</span>
+                <svg class="icon icon--xs answer__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+              </summary>
+              <div class="answer__body"><p>The contract call needed more energy than the account held, so the network rejected it before execution. Freeze TRX for energy, rent energy, or leave more TRX available to be burned as a fee, then retry. The failed attempt still consumed bandwidth, so check the balance before sending again.</p></div>
+            </details>
+          </li>
+          <li>
+            <details class="answer">
+              <summary class="answer__head">
+                <span class="answer__tag">Staking</span>
+                <span class="answer__title">How to stake TRX for energy and bandwidth</span>
+                <svg class="icon icon--xs answer__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+              </summary>
+              <div class="answer__body"><p>Open Stake in the wallet, choose Energy or Bandwidth, enter the amount and confirm. Staked TRX stays yours and unlocks after the fourteen-day waiting period. Rewards come from voting for Super Representatives, which you can do in the same panel.</p></div>
+            </details>
+          </li>
+          <li>
+            <details class="answer">
+              <summary class="answer__head">
+                <span class="answer__tag">DApps</span>
+                <span class="answer__title">Connecting TronLink to a DApp with WalletConnect</span>
+                <svg class="icon icon--xs answer__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+              </summary>
+              <div class="answer__body"><p>Choose WalletConnect in the DApp and copy the pairing URI, or scan its QR code from TronLink. Approve the session, then check that the DApp asks for the network you expect before you sign anything. Disconnect the session in WalletConnect settings when you finish.</p></div>
+            </details>
+          </li>
+          <li>
+            <details class="answer">
+              <summary class="answer__head">
+                <span class="answer__tag">Network</span>
+                <span class="answer__title">Adding a custom TRON node to the wallet</span>
+                <svg class="icon icon--xs answer__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+              </summary>
+              <div class="answer__body"><p>Go to Settings › Node settings › Add node and enter an HTTPS RPC endpoint you trust. Save it, select it, and the wallet reconnects. If balances or transactions look out of date, switch back to the default node — a lagging node reports old state.</p></div>
+            </details>
+          </li>
+          <li>
+            <details class="answer">
+              <summary class="answer__head">
+                <span class="answer__tag">Security</span>
+                <span class="answer__title">Reviewing and revoking token approvals</span>
+                <svg class="icon icon--xs answer__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+              </summary>
+              <div class="answer__body"><p>An approval lets a contract spend a token on your behalf. Review them in the wallet approval manager, or a service such as Revoke.cash for EVM chains, and set unused allowances to zero. Revoking costs a small network fee, so batch several revocations together when fees are low.</p></div>
+            </details>
+          </li>
+          <li>
+            <details class="answer">
+              <summary class="answer__head">
+                <span class="answer__tag">Recovery</span>
+                <span class="answer__title">Funds sent to the wrong network: your options</span>
+                <svg class="icon icon--xs answer__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+              </summary>
+              <div class="answer__body"><p>If the destination address also exists on the receiving chain, the funds are usually recoverable by importing the same recovery phrase into a wallet that supports that network. If the address belongs to an exchange, start a chat with their support and give them the transaction hash. Never send a second transaction to correct the first.</p></div>
+            </details>
+          </li>
+          <li>
+            <details class="answer">
+              <summary class="answer__head">
+                <span class="answer__tag">Hardware</span>
+                <span class="answer__title">Pairing a Ledger device with TronLink</span>
+                <svg class="icon icon--xs answer__chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+              </summary>
+              <div class="answer__body"><p>Enable Bluetooth, open the TRON app on the Ledger, then choose Add wallet › Hardware wallet in TronLink and approve the pairing on the device. Keep the Ledger firmware and TRON app up to date — a version mismatch is the usual cause of a failed pairing.</p></div>
+            </details>
+          </li>
         </ul>
       </div>
     </div>
@@ -453,10 +538,10 @@
           <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
           Start live chat
         </button>
-        <a class="chat-card__alt" href="mailto:tronlink@tronlink.org">
-          <svg class="icon icon--xs" aria-hidden="true"><use href="#i-mail"/></svg>
-          Or email tronlink@tronlink.org
-        </a>
+        <button class="chat-card__alt" type="button" data-chat-open>
+          <svg class="icon icon--xs" aria-hidden="true"><use href="#i-chat"/></svg>
+          No email needed — send the same message in chat
+        </button>
         <p class="chat-card__note">The chat widget loads only after you click, so nothing is tracked while you browse.</p>
       </div>
     </div>
@@ -486,10 +571,10 @@
           <span class="security-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span>
           <h3 class="security-card__title">Report impersonation</h3>
           <p class="security-card__text">Send suspicious links, accounts or screenshots to our team so we can request takedowns.</p>
-          <a class="security-card__link" href="mailto:tronlink@tronlink.org?subject=Report%20impersonation">
-            <svg class="icon icon--xs" aria-hidden="true"><use href="#i-mail"/></svg>
-            tronlink@tronlink.org
-          </a>
+          <button class="security-card__link" type="button" data-chat-open>
+            <svg class="icon icon--xs" aria-hidden="true"><use href="#i-chat"/></svg>
+            Report it in live chat
+          </button>
         </article>
       </div>
     </div>
@@ -529,7 +614,7 @@
     <nav class="footer-col" aria-label="Support">
       <h2 class="footer-col__title">Support</h2>
       <a href="#top">Support home</a>
-      <a href="#" data-placeholder>Knowledge base</a>
+      <a href="#answers">Knowledge base</a>
       <a href="#live-chat">Live chat</a>
       <a href="#security">Security</a>
     </nav>
@@ -545,13 +630,12 @@
       <a href="https://github.com/TronLink">GitHub</a>
       <a href="https://github.com/TronLink/tronlink-extension-core">Wallet core</a>
       <a href="https://www.tronlink.org">Developer docs</a>
-      <a href="mailto:tronlink@tronlink.org">Contact support</a>
+      <a href="#live-chat" data-chat-open>Contact support</a>
     </nav>
   </div>
   <div class="container site-footer__legal">
     <p>© <span data-year>2026</span> Helix Tech Company Limited. All rights reserved.</p>
     <p class="site-footer__disclaimer">TronLink is a self-custody wallet. We never hold your funds or your keys.</p>
-    <p class="site-footer__official">Only official website: <a href="https://www.tronlink.org">tronlink.org</a></p>
   </div>
 </footer>
 
