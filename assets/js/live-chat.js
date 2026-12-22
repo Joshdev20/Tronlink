@@ -12,6 +12,7 @@
   var loading = null;
 
   function isConfigured() {
+    if (config.provider === "chaport") return Boolean(config.chaportAppId);
     if (config.provider === "smartsupp") return Boolean(config.smartsuppKey);
     if (config.provider === "custom") return Boolean(config.customScriptUrl);
     return false;
@@ -32,6 +33,22 @@
       };
       document.head.appendChild(script);
     });
+  }
+
+  /* Chaport's snippet installs a queue stub before the widget boots, so a
+     command issued while the script is still loading is replayed on ready. */
+  function loadChaport() {
+    var stub = (window.chaport = {});
+    window.chaportConfig = { appId: config.chaportAppId };
+    stub._q = [];
+    stub._l = {};
+    stub.q = function () {
+      stub._q.push(arguments);
+    };
+    stub.on = function (event, handler) {
+      (stub._l[event] = stub._l[event] || []).push(handler);
+    };
+    return injectScript("https://app.chaport.com/javascripts/insert.js");
   }
 
   function loadSmartsupp() {
@@ -77,10 +94,14 @@
       loading = Promise.reject(new Error("live-chat: not configured"));
       return loading;
     }
-    loading = (config.provider === "smartsupp"
-      ? loadSmartsupp()
-      : injectScript(config.customScriptUrl)
-    ).catch(function (error) {
+    var script =
+      config.provider === "chaport"
+        ? loadChaport()
+        : config.provider === "smartsupp"
+          ? loadSmartsupp()
+          : injectScript(config.customScriptUrl);
+
+    loading = script.catch(function (error) {
       loading = null;
       throw error;
     });
@@ -93,6 +114,13 @@
     }
 
     return load().then(function () {
+      if (config.provider === "chaport") {
+        return waitFor(function () {
+          return window.chaport && typeof window.chaport.open === "function";
+        }).then(function () {
+          window.chaport.q("open");
+        });
+      }
       if (config.provider === "smartsupp") {
         return waitFor(function () {
           return typeof window.smartsupp === "function";

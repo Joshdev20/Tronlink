@@ -77,41 +77,70 @@ headers.
 Both platforms serve the page as-is: `index.html` at the root, assets under
 `/assets`. No environment variables are required.
 
-## Connecting live chat (Smartsupp)
+## Connecting live chat (Chaport)
 
-The chat buttons are already wired. All they need is a key.
+Chaport is wired in and live: `assets/js/config.js` holds the `appId` from your
+install snippet, and every `data-chat-open` element opens the widget.
 
-1. Open `assets/js/config.js`.
-2. Set the provider and key:
+```js
+window.TRONLINK_SUPPORT = {
+  provider: "chaport",
+  chaportAppId: "6b2a95580f92bbd6dd407448", // Dashboard → Install code
+  openTimeout: 8000
+};
+```
+
+Your original snippet, for reference:
+
+```html
+<script type="text/javascript">
+  (function (w, d, v3) {
+    w.chaportConfig = { appId: "6b2a95580f92bbd6dd407448" };
+    if (w.chaport) return;
+    v3 = w.chaport = {};
+    v3._q = [];
+    v3._l = {};
+    v3.q = function () { v3._q.push(arguments); };
+    v3.on = function (e, fn) { (v3._l[e] = v3._l[e] || []).push(fn); };
+    var s = d.createElement("script");
+    s.type = "text/javascript";
+    s.async = true;
+    s.src = "https://app.chaport.com/javascripts/insert.js";
+    var ss = d.getElementsByTagName("script")[0];
+    ss.parentNode.insertBefore(s, ss);
+  })(window, document);
+</script>
+```
+
+`assets/js/live-chat.js` builds exactly that queue stub on the first click,
+sets `chaportConfig`, injects `insert.js`, waits for `chaport.open` to exist and
+then calls `chaport.q("open")`. The queue stub means the command is replayed if
+the widget is still booting, so a fast click never gets swallowed.
+
+What a visitor sees:
+
+- On load: nothing. No Chaport script, cookie or iframe until someone asks for
+  chat, so the page stays clean and fast.
+- On click: the widget loads, the panel opens, and the launcher bubble stays
+  bottom-right for the rest of the session.
+- If the script fails or the API never appears within `openTimeout`, the page
+  shows its own dismissible notice instead of a silent failure.
+
+Prefer the raw snippet in `index.html`? Paste it before `</body>` and set
+`provider: "none"` — the buttons then fall back to the notice, so keep the
+`data-chat-open` wiring either way.
+
+### Other providers
+
+Smartsupp and any custom loader work through the same interface:
 
 ```js
 window.TRONLINK_SUPPORT = {
   provider: "smartsupp",
   smartsuppKey: "YOUR_SMARTSUPP_KEY", // Dashboard → Settings → Chat widget
-  ...
+  openTimeout: 8000
 };
 ```
-
-That is the whole integration. Every element with `data-chat-open` — header
-button, hero button, channel row, chat card — calls
-`window.TronLinkLiveChat.open()`.
-
-Behaviour:
-
-- Nothing is requested from Smartsupp until a visitor clicks a chat button, so
-  the page ships with no third-party tracker or cookie on load.
-- After the loader resolves, the script calls `smartsupp('chat:open')`.
-- If the key is missing, the script fails, or the provider does not answer
-  within `openTimeout`, a dismissible notice says chat is not connected.
-
-If you would rather embed the provider's own snippet in `index.html`, that also
-works — keep `provider: "none"` and the buttons will simply show the fallback
-notice. The lazy loader exists so the page stays clean and fast.
-
-### Other providers
-
-Smartsupp is the default because it is the lightest option for a marketing
-page, but any provider works:
 
 ```js
 window.TRONLINK_SUPPORT = {
@@ -138,11 +167,12 @@ No CSP is set, because chat providers load scripts, styles, fonts, websockets
 and frames from their own domains. If you add one, allow at minimum:
 
 ```
-script-src 'self' https://www.smartsuppchat.com https://widget.smartsuppchat.com;
-connect-src 'self' https://*.smartsuppchat.com wss://*.smartsuppchat.com;
-img-src 'self' data: https://*.smartsuppchat.com;
-style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-font-src 'self' https://fonts.gstatic.com;
+script-src 'self' https://app.chaport.com https://assets.chaport.com;
+connect-src 'self' https://*.chaport.com wss://*.chaport.com;
+img-src 'self' data: https://*.chaport.com;
+frame-src https://*.chaport.com;
+style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://assets.chaport.com;
+font-src 'self' https://fonts.gstatic.com https://assets.chaport.com;
 ```
 
 ## Market data
@@ -186,7 +216,7 @@ Icons are a single inline SVG sprite at the top of `index.html`
 index.html                  single page, inline SVG sprite
 assets/css/styles.css       design tokens, components, responsive rules
 assets/js/config.js         live chat configuration
-assets/js/live-chat.js      lazy loader for Smartsupp / Tawk.to / Crisp / Intercom
+assets/js/live-chat.js      lazy loader for Chaport / Smartsupp / Tawk.to / Crisp / Intercom
 assets/js/markets.js        CoinGecko refresh with static fallback
 assets/js/main.js           nav, filters, chat buttons, reveals, scroll spy
 assets/img/logo.svg         TronLink lockup (mark + wordmark)

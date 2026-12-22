@@ -27,7 +27,7 @@ python3 -m http.server 12000
   shorthand. Several blocks combine `.container` with their own vertical
   padding; the shorthand silently zeroed it on mobile once.
 - Anything that opens chat is a button with `data-chat-open`. Do not add a
-  floating chat launcher: Smartsupp injects its own bubble.
+  floating chat launcher: Chaport injects its own bubble.
 - Contact is chat-only. No email addresses, no mailto links, no support-site
   links — every contact affordance is a `data-chat-open` trigger.
 - Knowledge-base links resolve in-page to `#answers`; the article content lives
