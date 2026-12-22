@@ -4,3 +4,6 @@ Thumbs.db
 .netlify
 node_modules/
 *.log
+
+# Local build artifacts
+*.zip
