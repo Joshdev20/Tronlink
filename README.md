@@ -1,0 +1,201 @@
+# TronLink Support — customer service home page
+
+A static, enterprise-grade support home page for TronLink Wallet, modelled on the
+structure of [support.tronlink.org](https://support.tronlink.org) but built as a
+marketing-style landing page: hero, market overview, topic directory, live chat
+hand-off, security guidance and footer.
+
+There is no build step and no framework. Plain HTML, CSS and JavaScript, ready
+for Netlify or Vercel.
+
+## What is on the page
+
+| Section | Purpose |
+| --- | --- |
+| Top bar + header | Official-channel notice, system status, primary "Start live chat" action |
+| Hero | Positioning, two calls to action, support-channel card, trust metrics |
+| Market overview | Filterable table of major assets with indicative prices and the networks each one settles on |
+| Supported networks | TRON, Ethereum, BNB Chain and BTTC cards |
+| Browse by topic | Six support categories linking into the help center |
+| Popular answers | Eight article links into Zendesk search |
+| Live support | Chat hand-off panel, email fallback, privacy note |
+| Security | Official-domain, seed-phrase and impersonation guidance |
+| Download strip + footer | Platform availability, navigation, legal |
+
+Deliberately **no form fields**: contact happens through the embedded live chat
+provider or email, so there is nothing to submit, validate or store.
+
+## Local preview
+
+```bash
+python3 -m http.server 12000
+# http://localhost:12000
+```
+
+Any static server works — there are no server-side dependencies.
+
+## Deploy to Vercel
+
+```bash
+npm i -g vercel
+vercel          # preview deployment
+vercel --prod   # production
+```
+
+Or import the repository at [vercel.com/new](https://vercel.com/new). Vercel
+detects a static site automatically; `vercel.json` adds security headers,
+clean URLs and long-lived caching for `/assets`.
+
+## Deploy to Netlify
+
+```bash
+npm i -g netlify-cli
+netlify deploy --prod --dir .
+```
+
+Or drag the project folder onto [app.netlify.com/drop](https://app.netlify.com/drop),
+or connect the repository — `netlify.toml` sets `publish = "."` plus the same
+headers.
+
+Both platforms serve the page as-is: `index.html` at the root, assets under
+`/assets`. No environment variables are required.
+
+## Connecting live chat (Smartsupp)
+
+The chat buttons are already wired. All they need is a key.
+
+1. Open `assets/js/config.js`.
+2. Set the provider and key:
+
+```js
+window.TRONLINK_SUPPORT = {
+  provider: "smartsupp",
+  smartsuppKey: "YOUR_SMARTSUPP_KEY", // Dashboard → Settings → Chat widget
+  ...
+};
+```
+
+That is the whole integration. Every element with `data-chat-open` — header
+button, hero button, channel row, chat card — calls
+`window.TronLinkLiveChat.open()`.
+
+Behaviour:
+
+- Nothing is requested from Smartsupp until a visitor clicks a chat button, so
+  the page ships with no third-party tracker or cookie on load.
+- After the loader resolves, the script calls `smartsupp('chat:open')`.
+- If the key is missing, the script fails, or the provider does not answer
+  within `openTimeout`, a dismissible notice points visitors to the help center.
+
+If you would rather embed the provider's own snippet in `index.html`, that also
+works — keep `provider: "none"` and the buttons will simply show the fallback
+notice. The lazy loader exists so the page stays clean and fast.
+
+### Other providers
+
+Smartsupp is the default because it is the lightest option for a marketing
+page, but any provider works:
+
+```js
+window.TRONLINK_SUPPORT = {
+  provider: "custom",
+  customScriptUrl: "https://embed.tawk.to/XXXX/default",
+  openTimeout: 8000
+};
+```
+
+On click the script loads `customScriptUrl`, then calls the first API it finds:
+
+| Provider | Call made |
+| --- | --- |
+| Tawk.to | `Tawk_API.maximize()` |
+| Crisp | `$crisp.push(['do', 'chat:show'])`, `['do', 'chat:open']` |
+| Intercom | `Intercom('show')` |
+
+For anything else, add a branch in `openCustomWidget()` inside
+`assets/js/live-chat.js`.
+
+### Content Security Policy
+
+No CSP is set, because chat providers load scripts, styles, fonts, websockets
+and frames from their own domains. If you add one, allow at minimum:
+
+```
+script-src 'self' https://www.smartsuppchat.com https://widget.smartsuppchat.com;
+connect-src 'self' https://*.smartsuppchat.com wss://*.smartsuppchat.com;
+img-src 'self' data: https://*.smartsuppchat.com;
+style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+font-src 'self' https://fonts.gstatic.com;
+```
+
+## Market data
+
+`assets/js/markets.js` refreshes the table from the public CoinGecko endpoint
+(`/api/v3/simple/price`) once per page load.
+
+- On success the badge reads **Live · CoinGecko** with a UTC timestamp.
+- On failure, or if the visitor is offline, the table keeps the values written
+  in the HTML and the badge reads **Indicative prices**.
+- The table is fully readable without JavaScript.
+
+To change the tracked assets, edit the `COINS` map in `markets.js` and the
+matching `<tr data-asset="…">` rows in `index.html`. `data-networks` drives the
+filter chips (space-separated: `tron`, `ethereum`, `bnb`, `solana`, …).
+
+For a production deployment, consider proxying the request through your own
+endpoint to avoid public rate limits, or replace the `fetch` with your data
+vendor.
+
+## Editing content
+
+| Change | File |
+| --- | --- |
+| Copy, sections, links, table rows | `index.html` |
+| Colours, spacing, type scale | `assets/css/styles.css` (tokens at the top) |
+| Chat provider | `assets/js/config.js` |
+| Filters, nav, toast, reveals | `assets/js/main.js` |
+| Prices | `assets/js/markets.js` |
+
+Design tokens live in `:root` — brand navy `#021C31`, action blue `#135DCD`,
+the logo's electric blue `#0D1FFF`, canvas `#F6F9FC`, hairline `#E3E9F1`.
+Typography is Inter (Google Fonts) with a system and CJK fallback stack.
+
+Icons are a single inline SVG sprite at the top of `index.html`
+(`<symbol id="i-…">`). Reuse them with `<svg class="icon"><use href="#i-chat"/></svg>`.
+
+## File structure
+
+```
+index.html                  single page, inline SVG sprite
+assets/css/styles.css       design tokens, components, responsive rules
+assets/js/config.js         live chat configuration
+assets/js/live-chat.js      lazy loader for Smartsupp / Tawk.to / Crisp / Intercom
+assets/js/markets.js        CoinGecko refresh with static fallback
+assets/js/main.js           nav, filters, chat buttons, reveals, scroll spy
+assets/img/logo.svg         TronLink lockup (mark + wordmark)
+assets/img/favicon.svg      mark
+assets/img/coins/*.svg      asset logos
+vercel.json                 headers, clean URLs, asset caching
+netlify.toml                headers, publish directory
+```
+
+## Accessibility and performance
+
+- Semantic landmarks, one `h1`, table with `caption`/`scope`, skip link.
+- Chat buttons are real `<button>` elements; filters expose `aria-pressed`.
+- Focus rings are visible; the mobile menu reports `aria-expanded` and closes on
+  `Escape`.
+- Motion respects `prefers-reduced-motion`.
+- No fonts, images or scripts are required for first paint beyond the CSS and
+  Inter; coin logos are lazy-loaded SVGs; the page is a few tens of kilobytes.
+
+## Branding note
+
+TronLink names, the logo and coin marks belong to their respective owners. The
+logo lockup in `assets/img/logo.svg` is reconstructed from the official
+`tronlink/assets` and `tronlink-extension` artwork so it stays crisp at any
+size; coin icons come from the MIT-licensed
+[cryptocurrency-icons](https://github.com/spothq/cryptocurrency-icons) set and
+brand icon paths from [Simple Icons](https://simpleicons.org). Replace them with
+your own licensed assets if this page is deployed commercially, and confirm the
+copy (metrics, response times, languages) with the support team before launch.
