@@ -1,9 +1,10 @@
 # TronLink Support — customer service home page
 
 A static, enterprise-grade support home page for TronLink Wallet, modelled on the
-structure of [support.tronlink.org](https://support.tronlink.org) but built as a
-marketing-style landing page: hero, market overview, topic directory, live chat
-hand-off, security guidance and footer.
+structure of a wallet help center but built as a marketing-style landing page:
+hero, market overview, topic directory, live chat hand-off, security guidance and
+footer. It is a design deliverable — no article pages, and no outbound links to a
+support site.
 
 There is no build step and no framework. Plain HTML, CSS and JavaScript, ready
 for Netlify or Vercel.
@@ -16,14 +17,30 @@ for Netlify or Vercel.
 | Hero | Positioning, two calls to action, support-channel card, trust metrics |
 | Market overview | Filterable table of major assets with indicative prices and the networks each one settles on |
 | Supported networks | TRON, Ethereum, BNB Chain and BTTC cards |
-| Browse by topic | Six support categories linking into the help center |
-| Popular answers | Eight article links into Zendesk search |
+| Browse by topic | Six support categories, each a placeholder for its article list |
+| Popular answers | Eight common questions, each a placeholder for its article |
 | Live support | Chat hand-off panel, email fallback, privacy note |
 | Security | Official-domain, seed-phrase and impersonation guidance |
 | Download strip + footer | Platform availability, navigation, legal |
 
 Deliberately **no form fields**: contact happens through the embedded live chat
 provider or email, so there is nothing to submit, validate or store.
+
+## Placeholder links
+
+Everything that would point at a knowledge-base article — the top-bar "Help
+center", the "Knowledge base" items in the header and footer, the hero and
+"Open full knowledge base" buttons, the six topic cards and the eight popular
+answers — is a design placeholder:
+
+```html
+<a class="topic-card" href="#" data-placeholder>
+```
+
+`main.js` calls `preventDefault()` on `a[data-placeholder]`, so nothing navigates
+and no hash is added to the URL. To wire a destination later, replace `href="#"`
+with the real URL and delete the `data-placeholder` attribute. The live chat
+buttons are unaffected — they are real `<button data-chat-open>` elements.
 
 ## Local preview
 
@@ -85,7 +102,7 @@ Behaviour:
   the page ships with no third-party tracker or cookie on load.
 - After the loader resolves, the script calls `smartsupp('chat:open')`.
 - If the key is missing, the script fails, or the provider does not answer
-  within `openTimeout`, a dismissible notice points visitors to the help center.
+  within `openTimeout`, a dismissible notice says chat is not connected.
 
 If you would rather embed the provider's own snippet in `index.html`, that also
 works — keep `provider: "none"` and the buttons will simply show the fallback

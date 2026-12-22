@@ -15,7 +15,5 @@ window.TRONLINK_SUPPORT = {
   customScriptUrl: "",
 
   // How long to wait for the provider to expose its API, in milliseconds
-  openTimeout: 8000,
-
-  helpCenterUrl: "https://support.tronlink.org/hc/en-us"
+  openTimeout: 8000
 };

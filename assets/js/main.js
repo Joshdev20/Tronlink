@@ -4,6 +4,15 @@
 (function () {
   "use strict";
 
+  /* ---------- Placeholder links ----------
+     Knowledge-base destinations are design placeholders for now, so they must
+     not navigate or add a hash to the URL. */
+  document.querySelectorAll("a[data-placeholder]").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+    });
+  });
+
   /* ---------- Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach(function (node) {
     node.textContent = String(new Date().getFullYear());
@@ -136,7 +145,7 @@
   var sections = navLinks
     .map(function (link) {
       var id = link.getAttribute("href");
-      return id && id.charAt(0) === "#" ? document.querySelector(id) : null;
+      return id && id.charAt(0) === "#" && id.length > 1 ? document.querySelector(id) : null;
     })
     .filter(Boolean);
 
