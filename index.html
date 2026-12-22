@@ -3,6 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     LIVE CHAT — paste your provider's install code on the next line.
+     Nothing else to configure: the widget loads with the page, its bubble stays
+     pinned to the corner, and every live chat button on this page opens it.
+     Swap providers by replacing the script below with theirs.
+     ══════════════════════════════════════════════════════════════════════════ -->
+<script type="text/javascript">
+  (function (w, d, v3) {
+    w.chaportConfig = { appId: "6b2a95580f92bbd6dd407448" };
+    if (w.chaport) return;
+    v3 = w.chaport = {};
+    v3._q = [];
+    v3._l = {};
+    v3.q = function () { v3._q.push(arguments); };
+    v3.on = function (e, fn) { (v3._l[e] = v3._l[e] || []).push(fn); };
+    var s = d.createElement("script");
+    s.type = "text/javascript";
+    s.async = true;
+    s.src = "https://app.chaport.com/javascripts/insert.js";
+    var ss = d.getElementsByTagName("script")[0];
+    ss.parentNode.insertBefore(s, ss);
+  })(window, document);
+</script>
+<!-- ═════════════════════════════════════ end live chat ═════════════════════════════════════ -->
 <title>TronLink Support — Help center, live chat and market overview</title>
 <meta name="description" content="Official TronLink support home. Browse wallet guides for TRON and EVM networks, check market prices, and reach a live specialist 24/7 — no forms, no tickets.">
 <meta name="theme-color" content="#021C31">

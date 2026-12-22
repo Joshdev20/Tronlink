@@ -77,105 +77,121 @@ headers.
 Both platforms serve the page as-is: `index.html` at the root, assets under
 `/assets`. No environment variables are required.
 
-## Adding live chat: paste the snippet
+## Adding live chat: paste it once
 
-Setup is copy and paste. Open `assets/js/config.js`, drop the provider's install
-code between the backticks, and add one line that opens the chat from the page
-buttons.
+1. Open `index.html`.
+2. Find the marker near the top of `<head>`:
+
+```html
+<!-- LIVE CHAT — paste your provider's install code on the next line. -->
+```
+
+3. Replace the Chaport script that sits there with the vendor's install code,
+   exactly as the vendor gives it.
+
+That is the whole setup. No JavaScript file needs editing, and no keys are
+duplicated anywhere.
+
+What happens after the paste:
+
+- The widget loads with the page and draws its own bubble in the corner.
+- The bubble is pinned with `position: fixed` in `assets/css/styles.css`, so it
+  stays in place while the page scrolls and cannot be trapped in a scrolling
+  container.
+- Every chat button on the page opens the widget: the top bar link, the header
+  button, the hero button, the "Support at a glance" channel row, the chat card
+  button, its second row, "Ask a specialist", "Report it in live chat" and the
+  footer "Contact support".
+
+### How the buttons know which widget is there
+
+`assets/js/live-chat.js` holds a short table of providers and lets the page
+buttons open whichever one loaded. These work with no configuration:
+
+| Provider | Open command it calls |
+| --- | --- |
+| Chaport | `chaport.q("open")` |
+| Smartsupp | `smartsupp("chat:open")` |
+| Tawk.to | `Tawk_API.maximize()` |
+| Crisp | `$crisp.push(["do", "chat:open"])` |
+| Intercom | `Intercom("show")` |
+| Tidio | `tidioChatApi.open()` |
+| Zendesk | `zE("messenger", "open")` |
+| LiveChat | `LiveChatWidget.call("maximize")` |
+| HubSpot | `HubSpotConversations.widget.open()` |
+| Olark | `olark("api.chat.expand")` |
+
+The commands run in a try/catch and are retried every 120 ms for `openTimeout`,
+so a click that lands while the widget is still booting waits instead of failing.
+
+A provider outside that table still shows its own bubble and works for visitors.
+To make the page buttons open it too, do one of two things:
+
+```js
+// assets/js/config.js — one line, no other edits
+openCall: function () { window.myWidget.open(); }
+```
+
+or add the provider to `PROVIDERS` in `assets/js/live-chat.js`:
+
+```js
+{
+  name: "MyWidget",
+  ready: function (w) { return w.myWidget && typeof w.myWidget.open === "function"; },
+  open: function (w) { w.myWidget.open(); }
+}
+```
+
+### The bubble position
+
+Corner, offset, colour and greeting are set in the provider dashboard. The
+stylesheet only guarantees the widget cannot scroll away:
+
+```css
+.chaport-launcher-button,
+#smartsupp-widget-container,
+#tawk-bubble-container,
+#tidio-chat,
+.crisp-client .crisp-chatbox,
+#intercom-container [class*="launcher"],
+#livechat-eye-catcher-frame {
+  position: fixed !important;
+}
+```
+
+If you switch to a provider that is not in that list and its bubble drifts, add
+its bubble selector — that one line is the fix. Keep the selector on the bubble,
+not the full-screen panel.
+
+### Optional knobs
+
+`assets/js/config.js` is now two lines long:
 
 ```js
 window.TRONLINK_SUPPORT = {
-  provider: "snippet",
-
-  snippet: `
-    <script type="text/javascript">
-      /* the vendor's install code, pasted unchanged */
-    </script>
-  `,
-
-  openCall: function () {
-    window.chaport.q("open"); // the command from the provider's JS API docs
-  },
-
-  snippetWhen: "click",
-  openTimeout: 8000
+  openTimeout: 8000, // how long a button waits for the widget to answer
+  openCall: null     // only for providers this script does not know
 };
 ```
 
-| Field | What it does |
-| --- | --- |
-| `snippet` | The vendor's install code, pasted verbatim. Script, style and noscript tags run in the order they appear, so a later part can rely on an earlier one. |
-| `openCall` | One line that opens the chat when someone clicks a chat button. Called inside a try/catch and retried until the widget answers or `openTimeout` expires. Leave it out and visitors can still use the provider's own bubble, but the page buttons show the notice instead of opening anything. |
-| `snippetWhen` | `"click"` keeps the provider off the page until someone asks for chat. `"load"` injects it with the page, for providers that need to boot early. |
+### Keeping the widget off the critical path
 
-The snippet in this build is the Chaport code you supplied, so the page opens a
-real conversation today. To swap providers, replace the snippet and the
-`openCall` line; nothing else changes.
+Paste the snippet at the end of `<body>` instead of the top of `<head>`. The
+bubble still appears, the buttons still open it, the page just renders first.
 
-### openCall for common providers
+### Testing after a paste
 
-| Provider | `openCall` |
-| --- | --- |
-| Chaport | `window.chaport.q("open")` |
-| Smartsupp | `window.smartsupp("chat:open")` |
-| Tawk.to | `window.Tawk_API.maximize()` |
-| Crisp | `window.$crisp.push(["do", "chat:open"])` |
-| Intercom | `window.Intercom("show")` |
-| Tidio | `window.tidioChatApi.open()` |
-| Zendesk | `window.zE("messenger", "open")` |
-| LiveChat | `window.LiveChatWidget.call("maximize")` |
+1. Load the page: the bubble should be there, and DevTools should show the
+   vendor script.
+2. Click "Start live chat": the panel opens. No page notice, no console error.
+3. Scroll: the bubble stays in the corner.
+4. Check 390px width: most widgets take over the screen there.
+5. If you see the page notice instead, `window.TronLinkLiveChat.provider()`
+   returns `null` — the snippet did not run, or the vendor is missing from
+   `PROVIDERS`.
 
-These commands change between vendors and versions. If one of them throws, the
-browser console shows `live-chat: provider did not respond` — the vendor's JS
-API reference is the source of truth.
-
-### Built-in providers
-
-Three named providers skip the snippet and let `live-chat.js` load the vendor
-script itself:
-
-```js
-{ provider: "chaport",   chaportAppId: "APP_ID" }
-{ provider: "smartsupp", smartsuppKey: "KEY" }
-{ provider: "custom",    customScriptUrl: "https://embed.tawk.to/PROPERTY_ID/1abcdefg" }
-{ provider: "none" }     // buttons stay, clicks show the notice
-```
-
-`custom` only injects a URL, so it suits providers that configure themselves
-from that URL (Tawk.to). Providers that need a global set first — Crisp,
-Intercom, Zendesk — are simpler through `snippet` mode, since the snippet
-already contains those lines.
-
-### How the buttons are wired
-
-Nine elements on the page carry `data-chat-open`: the top bar link, the header
-button, the hero button, the channel row, the chat card button, its second row,
-"Ask a specialist", "Report it in live chat" and the footer "Contact support".
-`main.js` binds them all to `window.TronLinkLiveChat.open()`, which returns a
-promise:
-
-```js
-window.TronLinkLiveChat.isConfigured(); // false when the snippet or key is empty
-window.TronLinkLiveChat.open();         // rejects if the provider never answers
-```
-
-To add another trigger, add the attribute to any element:
-
-```html
-<button class="btn btn--primary" type="button" data-chat-open>Talk to support</button>
-```
-
-### Testing a provider
-
-1. Paste the snippet and `openCall`, then hard-reload with DevTools open.
-2. Network tab on load: with `snippetWhen: "click"` there should be no request to
-   the provider yet.
-3. Click "Start live chat": the vendor script appears, then its widget.
-4. A clean console means the wiring is right. The page's own notice means the
-   snippet failed, the key is wrong, or `openCall` does not match the vendor API.
-5. Check a 390px viewport — most widgets take over the screen there.
-6. Branding, colours, greeting and agent avatars live in the provider dashboard,
-   not in this repo.
+Branding, greeting, agent avatars and the "Powered by" line live in the provider
+dashboard, not in this repo.
 
 ### Content Security Policy
 
@@ -232,8 +248,8 @@ Icons are a single inline SVG sprite at the top of `index.html`
 ```
 index.html                  single page, inline SVG sprite
 assets/css/styles.css       design tokens, components, responsive rules
-assets/js/config.js         live chat configuration
-assets/js/live-chat.js      lazy loader for Chaport / Smartsupp / Tawk.to / Crisp / Intercom
+assets/js/config.js         optional live chat knobs (timeout, custom open call)
+assets/js/live-chat.js      opens whichever widget the head snippet installed
 assets/js/markets.js        CoinGecko refresh with static fallback
 assets/js/main.js           nav, filters, chat buttons, reveals, scroll spy
 assets/img/logo.svg         TronLink lockup (mark + wordmark)

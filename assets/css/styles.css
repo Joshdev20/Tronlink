@@ -1888,3 +1888,20 @@ button {
     flex-wrap: wrap;
   }
 }
+
+/* ==========================================================================
+   Live chat bubble
+   The provider draws and positions its own bubble. These rules only pin it to
+   the viewport, so it cannot scroll away when a vendor anchors its root to the
+   document instead of the window. Offsets and z-index stay with the provider.
+   Add your provider's bubble element to the list if it is missing.
+   ========================================================================== */
+.chaport-launcher-button,
+#smartsupp-widget-container,
+#tawk-bubble-container,
+#tidio-chat,
+.crisp-client .crisp-chatbox,
+#intercom-container [class*="launcher"],
+#livechat-eye-catcher-frame {
+  position: fixed !important;
+}
