@@ -437,7 +437,8 @@ button {
   grid-template-columns: 1.08fr 0.92fr;
   align-items: center;
   gap: 64px;
-  padding: 88px 0 80px;
+  padding-top: 88px;
+  padding-bottom: 80px;
 }
 
 .eyebrow {
@@ -1587,6 +1588,10 @@ button {
 }
 
 @media (max-width: 960px) {
+  .site-header__actions {
+    margin-left: auto;
+  }
+
   .topbar__note span {
     display: none;
   }
@@ -1635,7 +1640,8 @@ button {
   .hero__inner {
     grid-template-columns: 1fr;
     gap: 44px;
-    padding: 64px 0 56px;
+    padding-top: 64px;
+    padding-bottom: 56px;
   }
 
   .hero__panel {
