@@ -28,6 +28,9 @@ python3 -m http.server 12000
   padding; the shorthand silently zeroed it on mobile once.
 - Anything that opens chat is a button with `data-chat-open`. Do not add a
   floating chat launcher: Chaport injects its own bubble.
+- Live chat defaults to `provider: "snippet"`: the vendor's install code is
+  pasted into `config.js` and `openCall` holds the one-line open command.
+  Snippets are injected node by node, in order, so vendor snippets run as given.
 - Contact is chat-only. No email addresses, no mailto links, no support-site
   links — every contact affordance is a `data-chat-open` trigger.
 - Knowledge-base links resolve in-page to `#answers`; the article content lives
